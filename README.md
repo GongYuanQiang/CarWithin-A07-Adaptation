@@ -18,6 +18,14 @@
 
 **2.3 是车机系统版本，不是已确认的 ICCOA CarLink 版本。** QiYuan Link 只是区分测试安装包的名称。
 
+## 仓库结构
+
+- `docs/`：连接说明、已知问题、技术说明与日志摘录。
+- `materials/`：适配补丁与源码清单。
+- `source-reference/`：可浏览的源码参考。
+
+[下载仓库 ZIP](https://github.com/GongYuanQiang/A07-CarPlay-Adaptation/archive/refs/heads/main.zip)
+
 ## 文档
 
 - [A07 连接说明](docs/A07连接说明.md)
@@ -62,9 +70,8 @@
 | [可选 Wi-Fi 诊断增量](materials/可选WiFi诊断增量.patch) | 在稳定适配后比较两轮请求／返回名称是否变化 |
 | [工具链兼容参考](materials/工具链兼容参考.patch) | 独立列出的编译器兼容修正，并非 A07 业务功能 |
 | [可浏览源码快照](source-reference/) | 52 个适配／构建参考／来源文件，不是完整工程 |
-| [源码压缩包](materials/源码参考.zip) | 与上述清单对应的源码参考 |
 | [逐文件清单与散列](materials/源码清单.json) | 来源、职责分类及 SHA-256 |
-| [核验记录](materials/核验记录.txt) | 补丁应用、内容比对及材料筛选记录 |
+| [核验记录](docs/核验记录.md) | 补丁应用、内容比对及材料筛选记录 |
 
 上游基线：CarWithin `v1.1.0`，提交 `a4c926f8831bf954db70b84a8ff4d7e39862ba9b`。稳定适配快照来自 `55d11b863297a890af4c7ed1ac165772bd772e5b`，可选诊断来自 `4535b7c902ab287d8beeceb347de16bc140e56d1`。
 
