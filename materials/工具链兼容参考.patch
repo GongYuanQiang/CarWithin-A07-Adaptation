@@ -1,0 +1,18 @@
+diff --git a/App/NinebotVehicleKeyStore.swift b/App/NinebotVehicleKeyStore.swift
+--- a/App/NinebotVehicleKeyStore.swift
++++ b/App/NinebotVehicleKeyStore.swift
+@@ -50,9 +50,12 @@
+         if status == errSecItemNotFound { return Record() }
+         guard status == errSecSuccess else { throw Failure.system(status) }
+         guard let data = result as? Data,
+-              let record = try? JSONDecoder().decode(Record.self, from: data),
+-              [record.confirmedKey, record.pendingKey].allSatisfy({ $0 == nil || $0!.count == 32 || $0!.count == 16 })
++              let record = try? JSONDecoder().decode(Record.self, from: data)
+         else { throw Failure.invalidRecord }
++        // 保留原先 nil、16/32 字节的接受范围；分开校验以避免新编译器在可选数组闭包上推导超时。
++        for key in [record.confirmedKey, record.pendingKey] {
++            if let key, key.count != 32 && key.count != 16 { throw Failure.invalidRecord }
++        }
+         return record
+     }
+ 

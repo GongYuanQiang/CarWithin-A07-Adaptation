@@ -1,0 +1,434 @@
+{
+  "upstream_tag": "CarWithin v1.1.0",
+  "upstream_commit": "a4c926f8831bf954db70b84a8ff4d7e39862ba9b",
+  "stable_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+  "diagnostic_commit": "4535b7c902ab287d8beeceb347de16bc140e56d1",
+  "core_files": 42,
+  "snapshot_files": [
+    {
+      "path": ".github/workflows/ios.yml",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "0946bb1071b0142080aa45e60334ff8211b2c6f10e7bdd097d28e48eab30dbb1",
+      "upstream_blob": null,
+      "snapshot_blob": "935daed19943b59eca6dc0ffc7780cbf9a4e1e6a"
+    },
+    {
+      "path": ".gitignore",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "14986ff731a67a2556d7e322812890fccd618a3b193c96d18b606e96c7c9d8ce",
+      "upstream_blob": "4e3a6fe498ce56220d7fc31a820ac0954ef40516",
+      "snapshot_blob": "9921848d7842d3ff24907dbf6877decea3152191"
+    },
+    {
+      "path": "App/AppDelegate.swift",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "070fc0eb038ade00f943c8f201ccbbf24817d7b224491d43185ce442b3de55e5",
+      "upstream_blob": "d82d12b0291473f6d19516320c31f5475619bc08",
+      "snapshot_blob": "3ab7c4be44769a282b5f3165a5c78e3877d12b04"
+    },
+    {
+      "path": "App/CarLinkConnectionInfoViewController.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "393b04fb6a06e9317b90b070744de428918a98f206c0eec475d04856f14e4be1",
+      "upstream_blob": null,
+      "snapshot_blob": "11ad989f043b7c1da213bbd91f3c3bc7e504ca54"
+    },
+    {
+      "path": "App/CarLinkDirect.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "b4661304b8324ff31ac9afb55fd98f6c4778643bb09d058455986bf666e241bf",
+      "upstream_blob": "4aba60888f9430df666be0c05002452d9b337742",
+      "snapshot_blob": "a5770ff85d2d1dbada2cd110b0723b67d9cd188a"
+    },
+    {
+      "path": "App/CarLinkDiscovery.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "621d652f7fe754e70b7234e6b360560b2091afa98690fce1dc90a2f41641ac8c",
+      "upstream_blob": null,
+      "snapshot_blob": "f0429991d68c79bbf09b80c7fa98488ba55e20a3"
+    },
+    {
+      "path": "App/CarLinkH264Video.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "66bfde20c43c540936ec723a26c8079834e17108c6a937cbdcf9b82b69c6aad6",
+      "upstream_blob": null,
+      "snapshot_blob": "f43ace4f56216d88c482a169862b46d7a83a7b92"
+    },
+    {
+      "path": "App/CarLinkSetupViewController.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "ee2f6a9a4c7453ed44b2e595bdb842e6cd3b790da0022ba3a8dbd22b511ddf04",
+      "upstream_blob": null,
+      "snapshot_blob": "74e0e748eefc6b29e2249d93120d5b7943af296e"
+    },
+    {
+      "path": "App/Info.plist",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "f44fa635ad1f6cc44899c496044c38ae173ec2644e7db246147156abf63d04f4",
+      "upstream_blob": "4d2ff4008d879db156038585f4aec45074dec3f3",
+      "snapshot_blob": "d6a6e7c656053084b324be35b01ae349fecdc0e1"
+    },
+    {
+      "path": "App/NativeReceiver.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "087ca162397b1eead12107131c5c421bb83902cef8dd5edb3cb03a84d5673d29",
+      "upstream_blob": "9cab61d98dcebd9e9f8cec0e0f2f078460008d0c",
+      "snapshot_blob": "ab2f25a304d8f3a1d02bfc19a23a373aa3017a07"
+    },
+    {
+      "path": "App/NinebotVehicleKeyStore.swift",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "8fb179e850fd934dcd115a47cd3b2b23555f6429c1bf28e176525bd00196985b",
+      "upstream_blob": "c793fd48e6e10e1010f4f80ce7d7cb9cbb57985a",
+      "snapshot_blob": "4949ea3c64583670240e9de4d8a751169b24df13"
+    },
+    {
+      "path": "App/QiYuanLink.entitlements",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "0dc81b6dbb2b6af4e1f9e04193d7955e57ba3de67b10e5461be5f108114dba27",
+      "upstream_blob": null,
+      "snapshot_blob": "b8245cd284d6df46d4299757d3541db4b22c2067"
+    },
+    {
+      "path": "App/ReceiverConfiguration.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "747122609aacf2eb36360cface561f64944821dfe43011d1392f781144493bcc",
+      "upstream_blob": "941885ca67af71f3636dd6e487b299fb28da8135",
+      "snapshot_blob": "18d8539cb0fc6a39b42b31f85adbc275e9d8ab7f"
+    },
+    {
+      "path": "App/ReceiverViewController.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "8fc5a8a99244b37cf77436367388702672668a67025815e921958463b53735d8",
+      "upstream_blob": "7eed05792563121dbaf17edb7af4c56d32030641",
+      "snapshot_blob": "1df074f96c567ff2dfbe089227c1cf7352807c22"
+    },
+    {
+      "path": "App/TDSCarKit-Bridging-Header.h",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "d754954c5d373b165d9863ebcdcc725299788473961e37cf999231043570338d",
+      "upstream_blob": "7cccb4006a962ac28507d238abe5257418d74173",
+      "snapshot_blob": "4268407290d5533aa741029c6e3494d7b134dc6a"
+    },
+    {
+      "path": "Native/CarLinkDirect/Cargo.lock",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "e8fc87d5e81347d1258a4fdcdff190d6edf4b5118e689b774ef9aad8ddd26cc9",
+      "upstream_blob": "37bbe9cf2698ad1ea86cd7762161635a88372142",
+      "snapshot_blob": "6d51b24230d0f0e9b28b4384c9403cd13e83fa71"
+    },
+    {
+      "path": "Native/CarLinkDirect/Cargo.toml",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "a4a172fcb3edabc432abd0eb679f16add549738a47ddf42baf13c7a07aa45edb",
+      "upstream_blob": "1e5f7d39351f3ac850a5ecfb50a9b9622a2320ee",
+      "snapshot_blob": "8a473d705d12521978b2054a1917eeac3f32b0d9"
+    },
+    {
+      "path": "Native/CarLinkDirect/src/compatibility_tests.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "1e5b2d549df9877525ee9b022a9cc1cebd83f2c4171b580bead9ea29ea30a274",
+      "upstream_blob": null,
+      "snapshot_blob": "9619bd7f016ad10db088971cf872cc2521ecbce3"
+    },
+    {
+      "path": "Native/CarLinkDirect/src/diagnostics.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "d52dafef6b111b3763576eaaad0f9f295ac2fc0ff1338978b80747e60593cc23",
+      "upstream_blob": null,
+      "snapshot_blob": "9442b2e5116aa90f05919f656755b84402856097"
+    },
+    {
+      "path": "Native/CarLinkDirect/src/lib.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "4d4e61f7d95886b8f9d74a24b000280932b3aa0b8db781e2efaed6c0aab4aafe",
+      "upstream_blob": "44a8af9b91a0da0141e3b7d115d5d580474ff782",
+      "snapshot_blob": "e0b232a01ddf3a398cdd3d8d9282ab38488734eb"
+    },
+    {
+      "path": "Native/CarLinkDirect/src/wire.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "6387aceedcdc86410d85b1544d45304d09e763a5e463f29a91a81aeb8c77e034",
+      "upstream_blob": null,
+      "snapshot_blob": "0098287b1789be9f300cc4b77e1737f57a6240cf"
+    },
+    {
+      "path": "Package.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "aed468a581d6ad6f17cdb81c65f11d2f93eecc536af929db40e062f8445f8b87",
+      "upstream_blob": "c816df4e63088e2cf650de7daf61515c7f7418ff",
+      "snapshot_blob": "eeda2b17e2d5bca52929240d3973ce07b7f17a52"
+    },
+    {
+      "path": "README.md",
+      "role": "仅供整合参考",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "accabe023fb0d42a80b5b814fe6abff41d6eb95a1c350a4502487531d3158a0f",
+      "upstream_blob": "9d73593a3d30d56a60c776d45b988f40e979dce2",
+      "snapshot_blob": "6f04e082497297cbe7acd6bc6773e5568903885f"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkBootstrap.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "3634e7aa0e8ce8cfb6373a79aa23d81945f57f5f64c5d3d2c1a2ba2df9a52947",
+      "upstream_blob": null,
+      "snapshot_blob": "9b0424b8821072741f2f09c702f25a7e9f893e05"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkBootstrapGate.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "ebdc5cca304553646aac8965afdfc6680929f2f159e7ff47f721d72875fe5f34",
+      "upstream_blob": null,
+      "snapshot_blob": "ffcdb5c66ada9472c74ca2522ef6a1ab26d90dc0"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkConnectionInfo.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "71abc669760abcab45898f96257afaec338af25b7347d2bde2ebf9f74e046553",
+      "upstream_blob": null,
+      "snapshot_blob": "c9642427f023627bb69b28d1eab5fd72e1c4ba0b"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkIdentity.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "50f919210da3bcdda01fb692d71c878c4e048c898756ac7e2b843db546fa275f",
+      "upstream_blob": null,
+      "snapshot_blob": "227c2376a69aa473531ae6be4b7536ed2b664e61"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkNetworkLease.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "d855ffd996c2c8996ee18dbe64c26618d317b25655ad9c932d5746d4a4f90283",
+      "upstream_blob": null,
+      "snapshot_blob": "00ce46e5d749f439ac6c305d243155ed3005ce46"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkPairingStore.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "49fa8cbde1c534148655801b37d5e8e115a15f11fe2b75d24aaaaed834ec9474",
+      "upstream_blob": null,
+      "snapshot_blob": "52346b64482a2b12133fe0b5a157fd38bae98beb"
+    },
+    {
+      "path": "Sources/QiYuanLinkCore/CarLinkStartupPreparation.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "745eb2a80cd1116734fc9d8d43a2c4cd8330790adb4963b88ad803027d910a12",
+      "upstream_blob": null,
+      "snapshot_blob": "4e020490198cbea07f751e5f573485ab8765e1e8"
+    },
+    {
+      "path": "Tests/CarLinkVideoSmoke/CarLinkVideoSmoke.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "2b70e3732ec2f37400ce88c03a24f4b8f235955f85f132787a12d05f38b7f909",
+      "upstream_blob": null,
+      "snapshot_blob": "70df122bc3e102e3adfec3650796c9ad974267df"
+    },
+    {
+      "path": "Tests/DiagnosticsSmoke/DiagnosticsSmoke.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "27b38beb2babf32a2c8830915bdefa6412e280821a5c2e5aac49c7926d48b6d3",
+      "upstream_blob": null,
+      "snapshot_blob": "5c730f592a967d3c1e72847a569b9c6e58da42b9"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkBootstrapGateTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "7f8bade02a269e2c1b07705a97744e1eeb4d59cec7c57111e3d5c55fe66b362e",
+      "upstream_blob": null,
+      "snapshot_blob": "15b628a20339b5fb48fa0eb152a23faeb5f4805e"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkBootstrapTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "c898997e51627152886f1177fb27746d9b888e2dd66fe5a3fa5f4dc63c7e2985",
+      "upstream_blob": null,
+      "snapshot_blob": "399871f0395bd6644a79fdd2cacd5993c1b3902d"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkIdentityTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "be0c947743a729e707658aecac9c51b4677e8e65ab8d32625b20b912ef061352",
+      "upstream_blob": null,
+      "snapshot_blob": "c8a2f5b252d8d8f10eba9a9fe79abf9b0344f290"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkNetworkLeaseTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "e6af63617df166abd2deebfa31442a33d6a37101cc239ce61988ccb3b1b6dbe9",
+      "upstream_blob": null,
+      "snapshot_blob": "ffe4aa27efb20ad23cc8b257f2399888012226a2"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkPairingStoreTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "6b7065a6a962500614b037a4f79ef83666eba8c68c59ce292c394f00898db1ce",
+      "upstream_blob": null,
+      "snapshot_blob": "48bab28216df43f69eccdd62233470a732e7e9bf"
+    },
+    {
+      "path": "Tests/QiYuanLinkCoreTests/CarLinkStartupPreparationTests.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "c02254bf913243273cae9efe84f72c58bbc311e78249501d155d1508d84944a8",
+      "upstream_blob": null,
+      "snapshot_blob": "1d767308d52b90b5cea4eab2c79121a8885d3993"
+    },
+    {
+      "path": "Tools/CarLinkAppIcon.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "a7acc5e7e2280ede8aaffcd014c5f6d7cf56b0304938c7bb3a8d2d5f838e0d3e",
+      "upstream_blob": null,
+      "snapshot_blob": "d6408eff36ccdf3b480dae5e41f4824ec85d6d5f"
+    },
+    {
+      "path": "Tools/CarLinkPlaceholder.swift",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "ea5e6df019419f2e38840c2a047468fe276955aed5b51d926e1b775602310584",
+      "upstream_blob": null,
+      "snapshot_blob": "e11c0c8d887c024fe32475b1705ad120ee1a4c4c"
+    },
+    {
+      "path": "Tools/build_carlink_direct.sh",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "0f0d3f04f5b92e8b977392365603ff6718f68eed3a33ed513e058915816f2d22",
+      "upstream_blob": "09d1c2a18209df4bf698fed8f732ffbaa77de4df",
+      "snapshot_blob": "131b15405094b6b3d5084c909e1618f490a0b7a6"
+    },
+    {
+      "path": "Tools/carlink_app.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "3000ad7e196bfd39e23ff5473b39f8ee2f8fdf8efbedc7c8f6a9f3b1f85bb0bc",
+      "upstream_blob": null,
+      "snapshot_blob": "29e15e6ef213fa736c2daabc8bf4d6d39b9145ee"
+    },
+    {
+      "path": "Tools/carlink_control_tests.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "07909399cecc5a1080011908d740959e7f67487c07f408c4f000383a5315d561",
+      "upstream_blob": null,
+      "snapshot_blob": "2e8f6df544715837312a8e1f71d2b75130bce0fd"
+    },
+    {
+      "path": "Tools/carlink_startup_tests.rs",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "34ac758146fa4f4870c5ec4895b5a011e8f15280a0fd29c37300830c94a8b33c",
+      "upstream_blob": null,
+      "snapshot_blob": "90970e958ae578eb1036891cd150d83729e29aaa"
+    },
+    {
+      "path": "Tools/check_carlink_startup.py",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "e2e36f6538b73bdece8dbb371b8b18e032e98e7d88e8f17274347b9e76bb440a",
+      "upstream_blob": null,
+      "snapshot_blob": "8aeb6827e7a99e39155c31039ef58c961d74e1bc"
+    },
+    {
+      "path": "Tools/generate_project.py",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "e057bb6b35cb317e10ca106ecdfb3ff95e42d7900353fe45314847499403d8b1",
+      "upstream_blob": "ff07e598aba0ffe398e1a8224f3ab088b2f93e6e",
+      "snapshot_blob": "b8b26e1bc233d3e72f0b4f4220679985a377a8f5"
+    },
+    {
+      "path": "Tools/patch_carlink_control.py",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "c20fbc0a54b903c7cc0c844cd75d3b64dd0ca7a6576615bc70290f6e29b757f4",
+      "upstream_blob": null,
+      "snapshot_blob": "ec83b0728f69fd034d8bc930917b72ebd3c393ff"
+    },
+    {
+      "path": "Tools/patch_carlink_display.py",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "fef3b6c48b75e5d6fc974335f745c498db69f0b7e815fb9d0d24a2a284801657",
+      "upstream_blob": null,
+      "snapshot_blob": "f39941ce0bdbbe4bdeccb4445c4600b0782db25f"
+    },
+    {
+      "path": "Tools/patch_carlink_shutdown.py",
+      "role": "核心适配",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "a5d489d7664f27fbb69b22483fab1d36831ca5b4a242fd625f8778f9f75a9ade",
+      "upstream_blob": null,
+      "snapshot_blob": "5c50b231652af4cb2c84378b295538744e5c4729"
+    },
+    {
+      "path": "LICENSE",
+      "role": "许可证或上游说明",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "upstream_blob": "0c97efd25b5974b974ed9a8a18207bc4f55bb338",
+      "snapshot_blob": "0c97efd25b5974b974ed9a8a18207bc4f55bb338"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "role": "许可证或上游说明",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "18649b6c39a53b0a3e5567195df16bff2203708f5e35327b0f9a6461068cc14d",
+      "upstream_blob": "f531ab7a37c05a407c7d720bda377ce8dc9b3643",
+      "snapshot_blob": "f531ab7a37c05a407c7d720bda377ce8dc9b3643"
+    },
+    {
+      "path": "SOURCE-BUILD.md",
+      "role": "许可证或上游说明",
+      "source_commit": "55d11b863297a890af4c7ed1ac165772bd772e5b",
+      "sha256": "809749e138115d1c4ea931b1cf9aad80be93113153ad0c432a9ddd5fa3dd8917",
+      "upstream_blob": "8e151f260a32eebce401ce83be9d81aaadcdce30",
+      "snapshot_blob": "8e151f260a32eebce401ce83be9d81aaadcdce30"
+    }
+  ],
+  "test_environment": {
+    "phone": "iPhone 16 Pro",
+    "ios": "26.5",
+    "vehicle": "长安启源 A07",
+    "model_year": "2024",
+    "head_unit_system": "2.3",
+    "receiver": "原车 ICCOA CarLink",
+    "carlink_app_version": null
+  }
+}

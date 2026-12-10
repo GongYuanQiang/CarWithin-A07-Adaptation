@@ -1,0 +1,45 @@
+技术文件与上游整合说明
+
+一、基线与适用范围
+
+上游：xmz28/CarWithin，v1.1.0，提交 a4c926f8831bf954db70b84a8ff4d7e39862ba9b。
+A07 稳定快照：55d11b863297a890af4c7ed1ac165772bd772e5b（0.2.17 / 21）。
+可选日志增量：4535b7c902ab287d8beeceb347de16bc140e56d1（0.2.20 / 24，提交中只有 App/CarLinkDiscovery.swift 属于适配诊断增量）。
+固定 OpenXPlay：5bedbd0713d6262c6f58cdbb75e31c2aaca2b598。
+
+本地仓库根提交仅有 README，之后同时导入上游和新增适配。因此不能直接把整个首个导入提交 cherry-pick 给作者。核心补丁已按真实上游文件内容重新计算，并在临时基线目录应用核验。
+
+二、主要文件分工
+
+App/CarLinkDiscovery.swift：BLE 发现、服务／特征检查、请求／回复交付、生命周期与元数据诊断。
+App/CarLinkSetupViewController.swift：候选选择、提前输入连接码、系统 Wi-Fi 申请／手动交接与确认。
+App/CarLinkConnectionInfoViewController.swift：网络和配对验证入口。
+Sources/QiYuanLinkCore/：广播／请求／回复解析、交付门控、网络租约、稳定车机信任索引和本轮连接码及启动门控。
+App/CarLinkDirect.swift：原生 CarLink FFI、认证与媒体事件、网络监测及新旧会话隔离。
+App/CarLinkH264Video.swift：实际源解码后转换为受限 Baseline，并处理可恢复 VT 错误。
+App/NativeReceiver.swift、ReceiverViewController.swift、ReceiverConfiguration.swift：主界面集成、本机 CarPlay 源启动顺序、显示／输出设置和后台交接。
+App/TDSCarKit-Bridging-Header.h：FFI 声明。
+Native/CarLinkDirect/：原生桥接、诊断、帧观察与兼容测试；Cargo.lock 固定依赖。
+Tools/patch_carlink_control.py、carlink_app.rs：应用列表／详情／启动状态及经限定的控制兼容处理。
+Tools/patch_carlink_shutdown.py：有界退出通知与生命周期收尾。
+Tools/patch_carlink_display.py、CarLinkPlaceholder.swift、carlink_startup_tests.rs：匹配画布与占位素材、原错误复现及实际媒体线程启动测试。
+Tools/build_carlink_direct.sh、generate_project.py、CarLinkAppIcon.swift：固定上游获取、生成素材、编译桥接与工程集成。
+Tests/QiYuanLinkCoreTests、Tests/CarLinkVideoSmoke、Tests/DiagnosticsSmoke、Tools/carlink_control_tests.rs：协议／交付／时序、编解码、日志与控制交互验证。
+
+三、整合建议
+
+核心补丁为 42 个文件。应按发现／建链、A07 控制兼容、媒体／收尾三部分审阅；维护者可依据当前主干拆分，不建议直接以整个实验仓库替换上游。
+
+1280×640、30 FPS、视频无 AAC 输出、A07 控制交互等是本车型适配选择。合入时宜用车型／能力配置隔离，避免把它们作为所有 CarLink 设备的全局默认值。
+
+0x0601 是实车认证回复版本的显式兼容；仍沿用原证明、签名和密钥校验，不把返回字段存在当成认证已通过。诊断观察不修改协议字节。
+
+若向 OpenXPlay 作者反馈，应优先单列控制应用目录、停止流程、窗口／占位尺寸这些底层差异。Swift BLE UI 和个人实验包命名不属于 OpenXPlay 本体改动。
+
+四、仅供参考而非核心直接合入的文件
+
+源码参考.zip 中 App/Info.plist、App/AppDelegate.swift、App/QiYuanLink.entitlements、.github/workflows/ios.yml、.gitignore、README.md 是实验包元数据／构建／说明参考。维护者应保留 CarWithin 原品牌、Bundle ID、发布配置和权限用途描述，并按需调整新模块的构建集成。
+
+App/NinebotVehicleKeyStore.swift 是编译器兼容改写，原有 nil／16／32 字节接受范围未改变；已单独生成工具链兼容参考.patch，并非 A07 业务特性。
+
+所有详细文件名、来源、内容散列见源码清单.json。许可证文件随快照保留。实际授权 MFi 身份及个人签名材料不属于本适配源码材料。

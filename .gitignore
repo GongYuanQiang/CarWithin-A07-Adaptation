@@ -1,0 +1,12 @@
+.DS_Store
+.local/
+*.ipa
+*.p12
+*.p8
+*.p7b
+*.cer
+*.x963
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile

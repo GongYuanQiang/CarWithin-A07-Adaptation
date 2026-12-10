@@ -1,0 +1,85 @@
+diff --git a/App/CarLinkDiscovery.swift b/App/CarLinkDiscovery.swift
+index f042999..a095f43 100644
+--- a/App/CarLinkDiscovery.swift
++++ b/App/CarLinkDiscovery.swift
+@@ -1,6 +1,7 @@
+ import Foundation
+ import CoreBluetooth
+ import Combine
++import CryptoKit
+ 
+ 
+ /// 当前扫描会话内的候选设备；外设对象由 CarLinkDiscovery 持有，开始新扫描时清除。
+@@ -46,8 +47,6 @@ final class CarLinkDiscovery: NSObject, ObservableObject {
+     @Published private(set) var networkBootstrap: CarLinkNetworkBootstrap?
+     /// 仅用于 UI 的本地保留期限，采用 systemUptime 单调时钟；不是车机热点失效时间。
+     private var bootstrapExpiresAt: TimeInterval = 0
+-    /// 主队列保留本进程上一轮已交付的名称，只比较是否复用；不落盘、不写入日志，不代表系统当前 SSID。
+-    private static var previousDeliveredSSID: String?
+     /// 本安装的逻辑身份，由 UserDefaults 初始化并持有，不使用 Apple 硬件标识。
+     private let clientIdentifier: String
+     /// 实验性网络引导与原有只读诊断共享同一个 BLE 会话，避免两个管理器争用外设。
+@@ -123,6 +122,8 @@ final class CarLinkDiscovery: NSObject, ObservableObject {
+     init(onLog: @escaping (String) -> Void) {
+         logSink = onLog
+         let defaults = UserDefaults.standard
++        let identityRestored = defaults.string(forKey: "a07link.clientID") != nil
++        let addressRestored = defaults.string(forKey: "a07link.logicalAddress") != nil
+         let identifier = defaults.string(forKey: "a07link.clientID") ?? UUID().uuidString
+         let random = Array(UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(10))
+         let address = "02:" + stride(from: 0, to: 10, by: 2).map {
+@@ -137,6 +138,7 @@ final class CarLinkDiscovery: NSObject, ObservableObject {
+         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "未知"
+         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "未知"
+         record("创建建链会话；\(ISO8601DateFormatter().string(from: Date()))；版本 \(version) (\(build))；\(ProcessInfo.processInfo.operatingSystemVersionString)")
++        record("网络身份初始化：ID 读取已有值=\(identityRestored)，逻辑地址读取已有值=\(addressRestored)；不记录标识内容")
+         central = CBCentralManager(delegate: self, queue: .main)
+     }
+ 
+@@ -610,6 +612,21 @@ extension CarLinkDiscovery: CBPeripheralDelegate {
+         phase = "等待 GATT 请求写响应"
+         status = "已发送建链请求，等待车机返回网络参数"
+         record("发送一次 type=\(requestKind) 网络引导请求；逻辑地址接受情况待验证")
++        // 对比实际交给系统的完整字节，而非仅凭已读取 UserDefaults 推断请求未变。
++        let fields = (try? JSONSerialization.jsonObject(with: request)) as? [String: Any]
++        func compareField(_ key: String) -> String {
++            guard let value = fields?[key] as? String else { return "字段不可用" }
++            return continuity(Data(value.utf8), field: key, vehicle: peripheral.identifier)
++        }
++        let idComparison = compareField("id")
++        let addressComparison = compareField("mac")
++        let requestComparison = continuity(request, field: "request", vehicle: peripheral.identifier)
++        // 单独比较候选索引；索引变化会建立新的字段基线，不能被误读为所有字段都没有变化。
++        let candidateDigest = Data(SHA256.hash(data: Data(peripheral.identifier.uuidString.utf8)))
++        let priorCandidate = UserDefaults.standard.data(forKey: "carLinkContinuity.lastCandidate")
++        let candidateComparison = priorCandidate.map { $0 == candidateDigest ? "相同" : "不同" } ?? "首次采样"
++        UserDefaults.standard.set(candidateDigest, forKey: "carLinkContinuity.lastCandidate")
++        record("网络请求连续性：候选索引=\(candidateComparison)，手机ID=\(idComparison)，逻辑地址=\(addressComparison)，完整请求=\(requestComparison)；字段按相同车机及请求类型比较；仅表示即将提交系统，未确认车机收到")
+         peripheral.writeValue(request, for: target, type: .withResponse)
+     }
+ 
+@@ -670,11 +687,22 @@ extension CarLinkDiscovery: CBPeripheralDelegate {
+         }
+     }
+ 
++    /// 主队列比较同一车机、请求类型及字段的上次样本，跨页面／进程保留。
++    /// UserDefaults 只写 32 字节 SHA-256 摘要；日志只输出比较结论，不输出原值或摘要。
++    /// 样本在每次调用后更新，卸载或清除应用数据后消失；采样不改变任何协议字节。
++    private func continuity(_ value: Data, field: String, vehicle: UUID) -> String {
++        let key = "carLinkContinuity.\(vehicle.uuidString).\(requestKind).\(field)"
++        let digest = Data(SHA256.hash(data: value))
++        let previous = UserDefaults.standard.data(forKey: key)
++        UserDefaults.standard.set(digest, forKey: key)
++        guard let previous, previous.count == 32 else { return "首次采样" }
++        return previous == digest ? "相同" : "不同"
++    }
++
+     /// 只有门控交付的已校验参数可进入网络阶段；保持 BLE，避免网络尚未接上就主动终止车机引导。
+     private func acceptNetwork(_ parameters: CarLinkNetworkBootstrap) {
+-        let reused = Self.previousDeliveredSSID.map { $0 == parameters.ssid ? "相同" : "不同" } ?? "无上轮记录"
++        let reused = selected.map { continuity(Data(parameters.ssid.utf8), field: "ssid", vehicle: $0.identifier) } ?? "没有候选车机索引"
+         record("本轮 BLE 回复的 Wi-Fi 名称与上轮=\(reused)；请求 type=\(requestKind)，回复 type=\(parameters.kind)；仅比较车机回复，不证明系统连着哪个 Wi-Fi")
+-        Self.previousDeliveredSSID = parameters.ssid
+         bootstrapExpiresAt = ProcessInfo.processInfo.systemUptime + Self.credentialRetentionSeconds
+         holdingNetwork = true
+         awaitingBootstrap = false

@@ -1,0 +1,79 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      TDS_BUNDLE_IDENTIFIER: org.gongyuanqiang.QiYuanLink
+      TDS_WIFI_ENTITLEMENTS: App/QiYuanLink.entitlements
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test CarLink bootstrap codecs
+        run: swift test --filter QiYuanLinkCoreTests
+      - name: Verify diagnostic persistence beyond 200 events
+        run: |
+          mkdir -p build/diagnostic-test
+          swiftc -swift-version 5 -parse-as-library App/LocalDiagnosticLog.swift Tests/DiagnosticsSmoke/DiagnosticsSmoke.swift -o build/diagnostic-test/check
+          build/diagnostic-test/check write "$GITHUB_RUN_ID"
+          build/diagnostic-test/check read "$GITHUB_RUN_ID"
+      - name: Verify actual CarLink video conversion
+        run: |
+          mkdir -p build/video-test
+          swiftc -swift-version 5 -parse-as-library Sources/TDSCarKitCore/{Binary,Localization,AnnexB,VideoCodec}.swift App/{NinebotProtocol,NinebotH264Encoder,TailingH264Decoder,CarLinkH264Video}.swift Tests/CarLinkVideoSmoke/CarLinkVideoSmoke.swift -o build/video-test/check
+          build/video-test/check
+      - name: Build native CarLink output
+        run: |
+          rustup target add aarch64-apple-ios
+          bash Tools/build_carlink_direct.sh
+      - name: Verify native patches can be applied again
+        run: |
+          python3 Tools/patch_carlink_shutdown.py .local/carlink-direct/upstream
+          python3 Tools/patch_carlink_control.py .local/carlink-direct/upstream
+          python3 Tools/patch_carlink_display.py .local/carlink-direct/upstream
+      - name: Test CarLink handshake diagnostics and redaction
+        run: cargo test --locked --manifest-path Native/CarLinkDirect/Cargo.toml
+      - name: Reproduce old placeholder regression and verify full media startup
+        run: python3 Tools/check_carlink_startup.py .local/carlink-direct/upstream
+      - name: Verify A07 control dispatch and encrypted responses
+        run: |
+          cargo test --locked --manifest-path .local/carlink-direct/upstream/rust/oxp-clink/Cargo.toml --lib a07_
+          cargo test --locked --manifest-path .local/carlink-direct/upstream/rust/oxp-clink/Cargo.toml --lib qiyuan_app::tests
+      - name: Generate Xcode project
+        run: python3 Tools/generate_project.py
+      - name: Compile unsigned iPhone app
+        run: >-
+          xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit
+          -configuration Release -sdk iphoneos -destination 'generic/platform=iOS'
+          -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA
+        run: |
+          mkdir -p build/package/Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/TDSCarKit.app build/package/Payload/
+          cd build/package
+          zip -qr ../QiYuanLink-unsigned.ipa Payload
+          cd ..
+          shasum -a 256 QiYuanLink-unsigned.ipa > SHA256SUMS
+      - name: Upload unsigned test build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: QiYuanLink-iOS-unsigned
+          path: |
+            build/QiYuanLink-unsigned.ipa
+            build/SHA256SUMS
+          retention-days: 7

@@ -1,0 +1,46 @@
+构建、补丁和复测说明
+
+一、补丁基线
+
+A07核心适配.patch 仅针对 CarWithin v1.1.0 的提交 a4c926f8831bf954db70b84a8ff4d7e39862ba9b。若作者当前主干已更新，应先对照迁移，不能保证直接应用到任意新版本。
+
+在上游副本根目录可先执行：
+git apply --check /path/to/A07核心适配.patch
+git apply /path/to/A07核心适配.patch
+
+随后按需审阅工具链兼容参考.patch；若需要连续性诊断，再审阅可选WiFi诊断增量.patch。后者只针对完成稳定适配后的 CarLinkDiscovery.swift，不夹带实验包版本号和发布配置。
+
+二、构建参考（macOS / Xcode）
+
+rustup target add aarch64-apple-ios
+swift test --filter QiYuanLinkCoreTests
+bash Tools/build_carlink_direct.sh
+cargo test --locked --manifest-path Native/CarLinkDirect/Cargo.toml
+python3 Tools/check_carlink_startup.py .local/carlink-direct/upstream
+python3 Tools/generate_project.py
+xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO
+
+其余视频／日志／控制测试命令参见快照的 .github/workflows/ios.yml。该 workflow 和签名配置属于参考，维护者应结合自身工程配置调整。不要上传本地身份来运行这些云端测试。
+
+三、已有构建证据及边界
+
+0.2.17 云构建：https://github.com/GongYuanQiang/QiYuan_Link/actions/runs/48486232189
+0.2.20 云构建：https://github.com/GongYuanQiang/QiYuan_Link/actions/runs/48534470791
+
+这些记录位于个人私有仓库，作者未必有访问权；本包提供可独立核对的源码和脱敏日志摘录。已有云构建通过协议、原生诊断、真实视频转换、完整媒体启动／重连及 iPhone Release 编译。对应的是实验工程，不等于作者整合后的主干已经通过构建。本套补丁本次只核验应用结果与源码快照一致，没有在 Windows 上重新编译 iPhone App。
+
+四、建议的实车复测表
+
+- 新安装／无信任：提前输入当前六位码，取得网络并最终出画。
+- 已有信任：快速认证及对端仍要求连接码的回退。
+- 先请求模式；重复点击、切后台、手动入网后返回确认。
+- 车机热点日常名与 DIRECT-ICCOA-… 名称、断开恢复行为；保持其他条件一致对比，不预设前缀结论。
+- 连上后点击车机应用进入；是否能够可靠自动进入，另列结论。
+- 主动停止、连接失败和再次连接；不能仅检查手机句柄已释放。
+- 切换相机、锁屏、长时间后台及视频恢复。
+- 触控、音频／通话／导航播报、方向盘按键等逐项验收。
+- Siri 定位拒绝／允许与崩溃记录；需系统崩溃栈才能定位退出原因。
+
+五、提交边界
+
+本包不包括 0.2.18 的自动分辨率和拖拽实验，不包含身份、IPA、签名配置文件或未经筛选的原始日志。照片和视频由车主本人另行确认再附。投稿说明应如实保留未验证项目。
