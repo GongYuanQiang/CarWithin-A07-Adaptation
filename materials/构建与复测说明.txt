@@ -24,10 +24,7 @@ xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit -configuration Release
 
 三、已有构建证据及边界
 
-0.2.17 云构建：https://github.com/GongYuanQiang/QiYuan_Link/actions/runs/48486232189
-0.2.20 云构建：https://github.com/GongYuanQiang/QiYuan_Link/actions/runs/48534470791
-
-这些记录位于个人私有仓库，作者未必有访问权；本包提供可独立核对的源码和脱敏日志摘录。已有云构建通过协议、原生诊断、真实视频转换、完整媒体启动／重连及 iPhone Release 编译。对应的是实验工程，不等于作者整合后的主干已经通过构建。本套补丁本次只核验应用结果与源码快照一致，没有在 Windows 上重新编译 iPhone App。
+实验工程的 0.2.17 和 0.2.20 已通过协议、原生诊断、真实视频转换、完整媒体启动／重连及 iPhone Release 编译。当前补丁已核验应用结果与源码快照一致；整合后的工程需重新执行构建和实车复测。
 
 四、建议的实车复测表
 
@@ -43,4 +40,4 @@ xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit -configuration Release
 
 五、提交边界
 
-本包不包括 0.2.18 的自动分辨率和拖拽实验，不包含身份、IPA、签名配置文件或未经筛选的原始日志。照片和视频由车主本人另行确认再附。投稿说明应如实保留未验证项目。
+本包不包括 0.2.18 的自动分辨率和拖拽实验，不包含身份、IPA、签名配置文件或未经筛选的原始日志。

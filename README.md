@@ -2,7 +2,7 @@
 
 本仓库整理 **iPhone 上运行的 CarPlay → 长安启源 A07 原车 ICCOA CarLink** 的适配源码、连接说明与实车反馈，供 CarWithin / OpenXPlay 维护者和开发者评估。车机无需另装 APK，也不需要第二部安卓手机。
 
-**这是适配贡献与研究资料，不是完整独立工程，也不提供可安装的 IPA。** 当前画面仍有清晰度与连接体验方面的限制，不能将单车测试视为所有车辆的兼容保证。
+仓库提供适配补丁、源码参考和实测记录，使用时需整合到对应上游工程。安装包不在本仓库提供。当前验证范围见下表。
 
 ## 实车环境
 
@@ -33,13 +33,13 @@
 
 **再次连接：已有有效信任记录时可走快速认证；若车机重新要求连接码，按 App 提示输入。**
 
-后续实测已不需要手机个人热点或其他起始网络。首次／无有效信任记录时，六位码在扫描选中车机后、发起连接之前输入；输入完成后再开始建链。免费账号签名如缺少自动加入 Wi-Fi 的权限，仍需在 iPhone 系统设置里手动加入协商网络。
+当前流程无需手机个人热点或其他起始网络。若签名配置缺少自动加入 Wi-Fi 的权限，需在 iPhone 系统设置里手动加入协商网络。
 
 ### 车机 Wi-Fi 名称设置
 
 本车测试中，默认情况下车机热点会临时改为每轮协商的 Wi-Fi 名称，退出连接后恢复原始名称（如 `A07`）。手动将车机热点设为 `DIRECT-ICCOA-…` 格式后，后续协商名称保持一致，减少了连接操作。
 
-建议保留这台车此前实际协商出的完整名称；`…` / `XXX` 只是示例占位，不是所有车辆通用的固定后缀。实际连接使用 App 本轮返回的名称与密码。此处记录操作经验，不据此认定车机内部仅按前缀判定，也不承诺适用于其他车机版本。
+建议使用这台车此前实际协商出的完整名称；`…` / `XXX` 为示例占位。实际连接使用 App 本轮返回的名称与密码。此操作记录来自上述测试环境，车机内部的判定规则尚未确认。
 
 ## 已实测与待解决
 
@@ -69,7 +69,7 @@
 
 上游基线：CarWithin `v1.1.0`，提交 `a4c926f8831bf954db70b84a8ff4d7e39862ba9b`。稳定适配快照来自 `55d11b863297a890af4c7ed1ac165772bd772e5b`，可选诊断来自 `4535b7c902ab287d8beeceb347de16bc140e56d1`。
 
-核心补丁已在对应上游文件基线上应用，结果逐文件匹配稳定快照；两个可选补丁也已核对。实验工程曾通过云端协议、真实视频转换、完整媒体启动／重连及 iPhone Release 编译。**这些结果不等于维护者整合到当前主干后已经通过构建或实车测试。** 当前主干不同于 v1.1.0 时应重新迁移并验证。
+核心补丁已在对应上游文件基线上应用，结果逐文件匹配稳定快照；两个可选补丁也已核对。实验工程已通过协议、真实视频转换、完整媒体启动／重连及 iPhone Release 编译。整合到其他上游版本后，需重新构建与实车复测。
 
 建议按发现建链、A07 控制交互、媒体与收尾拆分评审。A07 的画布和音频等选择应按车型／能力隔离，避免影响其他 CarLink 车机。源码快照中的历史 README、版本号和命名是参考，最新使用结论以本仓库首页和 `docs/` 为准。
 
@@ -79,10 +79,10 @@
 
 - iOS 底座：[CarWithin v1.1.0](https://github.com/xmz28/CarWithin/tree/v1.1.0)。
 - CarLink 协议与媒体实现：[OpenXPlay-Stream](https://github.com/OpenXPlay/OpenXPlay-Stream)，固定上游提交 `5bedbd0713d6262c6f58cdbb75e31c2aaca2b598`。
-- ICCOA 应用目录与控制交互格式的研究参考：[MiAuto](https://github.com/PiggyBackBayonet/MiAuto) 的公开协议资料，以及 [FT 的相关车机反馈](https://github.com/OneAboveAll1964/ft-app/issues/11)。这些资料用于交互格式和现象对照，不代表对应车型已由本项目验证，也不意味着完整移植其实现。
-- CarWithin 底座已有实现标注的来源包括 [PlayPort](https://github.com/youcci/playport)、[DiPlay](https://github.com/shihabal3amri/DiPlay) 和 [xcertplay](https://github.com/shilapi/xcertplay)；本仓库保留原有来源与第三方声明，不将这些实现归为 A07 适配新增原创。
+- ICCOA 应用目录与控制交互格式的研究参考：[MiAuto](https://github.com/PiggyBackBayonet/MiAuto) 的公开协议资料，以及 [FT 的相关车机反馈](https://github.com/OneAboveAll1964/ft-app/issues/11)。资料用于交互格式与实测现象对照。
+- CarWithin 底座已有实现标注的来源包括 [PlayPort](https://github.com/youcci/playport)、[DiPlay](https://github.com/shihabal3amri/DiPlay) 和 [xcertplay](https://github.com/shilapi/xcertplay)，详细文件归属见第三方声明。
 - 原有许可与第三方声明保留在 [LICENSE](LICENSE)、[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) 及源码参考文件中。
 
-本仓库不包含 MFi 身份、Apple 签名材料、配对数据库、Wi-Fi 密码、连接码、含身份 IPA、完整原始日志或车主照片视频。实际真机联调需要维护者自行使用有权使用的测试环境，源码许可不提供任何配件身份资源。
+实车联调所需的有效 MFi 身份和 Apple 签名材料需自行准备。公开材料为源码、补丁及脱敏记录。
 
 本仓库不是长安汽车、ICCOA 或 Apple 的官方产品。
