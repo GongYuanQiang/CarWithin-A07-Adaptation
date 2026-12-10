@@ -1,4 +1,4 @@
-# 长安启源 A07 CarPlay / ICCOA CarLink 适配资料
+# CarWithin 长安启源 A07 CarPlay / ICCOA CarLink 适配资料
 
 本仓库整理 **iPhone 上运行的 CarPlay → 长安启源 A07 原车 ICCOA CarLink** 的适配源码、连接说明与实测记录，供对此方案感兴趣的车友和开发者查阅、研究与复用。车机无需另装 APK，也不需要第二部安卓手机。
 
@@ -26,7 +26,7 @@
 - `materials/`：适配补丁与源码清单。
 - `source-reference/`：可浏览的源码参考。
 
-[下载仓库 ZIP](https://github.com/GongYuanQiang/A07-CarPlay-Adaptation/archive/refs/heads/main.zip)
+[下载仓库 ZIP](https://github.com/GongYuanQiang/CarWithin-A07-Adaptation/archive/refs/heads/main.zip)
 
 ## 文档
 
